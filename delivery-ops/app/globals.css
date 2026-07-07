@@ -1,0 +1,48 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root {
+  color-scheme: light;
+}
+
+html {
+  /* iOS: stop the whole page rubber-banding when a driver overscrolls
+     the stop list — keeps the app feeling native, not like a web page. */
+  overscroll-behavior-y: none;
+}
+
+body {
+  @apply bg-sand text-ink antialiased;
+  -webkit-tap-highlight-color: transparent; /* no gray flash on tap (Android Chrome) */
+}
+
+/* Driver PWA: big, sunlight-readable tap targets */
+.tap {
+  @apply min-h-[56px] rounded-xl text-lg font-semibold;
+  touch-action: manipulation; /* removes the ~300ms tap delay and double-tap-to-zoom on old mobile Safari */
+}
+
+/* Padding that respects the iPhone notch / home-indicator and Android
+   gesture bar. Use on the outermost driver screens. */
+.safe-top {
+  padding-top: max(1rem, env(safe-area-inset-top));
+}
+.safe-bottom {
+  padding-bottom: max(1rem, env(safe-area-inset-bottom));
+}
+
+input, select, textarea {
+  @apply w-full rounded-lg border border-slate-300 bg-white px-3 py-2.5 text-base outline-none focus:border-night focus:ring-2 focus:ring-night/20;
+}
+
+label {
+  @apply mb-1 block text-sm font-medium text-slate-600;
+}
+
+.btn-primary {
+  @apply inline-flex items-center justify-center rounded-lg bg-night px-4 py-2.5 font-semibold text-white hover:bg-night/90 disabled:opacity-50;
+}
+.btn-accent {
+  @apply inline-flex items-center justify-center rounded-lg bg-saffron px-4 py-2.5 font-semibold text-night hover:brightness-105 disabled:opacity-50;
+}
